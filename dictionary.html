@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sign Dictionary - PSL Smart Tutor</title>
+<style>
+body { font-family: Arial; text-align: center; background: #f0f8ff; padding: 30px; }
+h1 { color: #0057a8; }
+input { padding: 12px; width: 80%; font-size: 18px; border-radius: 10px; border: 2px solid #0057a8; }
+.card { background: white; padding: 20px; margin: 15px auto; width: 80%; border-radius: 15px; box-shadow: 0 2px 8px #ccc; }
+.word { font-size: 24px; font-weight: bold; color: #0057a8; }
+</style>
+</head>
+<body>
+<h1>Pakistan Sign Language Dictionary</h1>
+<p>Type a word to see its sign</p>
+<input type="text" id="search" placeholder="Search: Hello, Book, School..." onkeyup="searchSign()">
+
+<div id="list">
+  <div class="card"><div class="word">Hello - السلام علیکم</div><p>Sign Video Coming Soon</p></div>
+  <div class="card"><div class="word">Book - کتاب</div><p>Sign Video Coming Soon</p></div>
+  <div class="card"><div class="word">School - اسکول</div><p>Sign Video Coming Soon</p></div>
+  <div class="card"><div class="word">Teacher - استاد</div><p>Sign Video Coming Soon</p></div>
+  <div class="card"><div class="word">Thank You - شکریہ</div><p>Sign Video Coming Soon</p></div>
+</div>
+
+<br>
+<a href="index.html">Back to Home</a>
+
+<script>
+function searchSign() {
+  let input = document.getElementById('search').value.toLowerCase();
+  let cards = document.getElementsByClassName('card');
+  for (let i = 0; i < cards.length; i++) {
+    let text = cards[i].innerText.toLowerCase();
+    cards[i].style.display = text.includes(input) ? "block" : "none";
+  }
+}
+</script>
+</body>
+</html>
