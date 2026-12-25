@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Practice Quiz - PSL Smart Tutor</title>
+<style>
+body { font-family: Arial; text-align: center; background: #f0f8ff; padding: 30px; }
+h1 { color: #0057a8; }
+.card { background: white; padding: 25px; margin: 20px auto; width: 85%; border-radius: 15px; box-shadow: 0 2px 8px #ccc; }
+button { background: #0057a8; color: white; padding: 15px 25px; border: none; border-radius: 10px; font-size: 18px; margin: 8px; width: 80%; }
+#result { font-size: 22px; font-weight: bold; margin-top: 20px; }
+</style>
+</head>
+<body>
+<h1>Practice Quiz</h1>
+<p>Choose the correct word for the sign</p>
+
+<div class="card">
+<h2 id="question">Question 1: This sign means?</h2>
+<p style="font-size:50px;">📖</p>
+<button onclick="checkAnswer('Book')">Book - کتاب</button>
+<button onclick="checkAnswer('School')">School - اسکول</button>
+<button onclick="checkAnswer('Teacher')">Teacher - استاد</button>
+<div id="result"></div>
+<p>Score: <span id="score">0</span> / 3</p>
+</div>
+
+<a href="index.html">Back to Home</a>
+
+<script>
+let score = 0;
+let q = 1;
+let answers = ['Book', 'School', 'Hello'];
+let emojis = ['📖', '🏫', '👋'];
+let options = [
+  ['Book','School','Teacher'],
+  ['Hello','School','Book'],
+  ['Thank You','Teacher','Hello']
+];
+
+function checkAnswer(ans) {
+  if (ans === answers[q-1]) {
+    score++;
+    document.getElementById('result').innerText = 'Correct! Very Good';
+    document.getElementById('result').style.color = 'green';
+  } else {
+    document.getElementById('result').innerText = 'Try Again';
+    document.getElementById('result').style.color = 'red';
+  }
+  document.getElementById('score').innerText = score;
+  q++;
+  if (q <= 3) {
+    setTimeout(nextQuestion, 1000);
+  } else {
+    setTimeout(function(){
+      document.getElementById('question').innerText = 'Quiz Finished!';
+      document.getElementById('result').innerText = 'Your Final Score: ' + score + ' / 3';
+    }, 1000);
+  }
+}
+
+function nextQuestion() {
+  document.getElementById('question').innerText = 'Question ' + q + ': This sign means?';
+  document.querySelector('.card p').innerText = emojis[q-1];
+  let btns = document.querySelectorAll('.card button');
+  for (let i = 0; i < 3; i++) {
+    btns[i].innerText = options[q-1][i];
+    btns[i].setAttribute('onclick', "checkAnswer('" + options[q-1][i] + "')");
+  }
+  document.getElementById('result').innerText = '';
+}
+</script>
+</body>
+</html>
